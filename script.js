@@ -28,3 +28,9 @@ document.querySelector('.back-top').addEventListener('click', event => {
   event.preventDefault();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
+window.addEventListener('pageshow', event => {
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (!event.persisted && navigation?.type === 'reload') {
+    window.scrollTo(0, 0);
+  }
+});
