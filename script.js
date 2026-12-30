@@ -24,3 +24,7 @@ window.addEventListener('scroll', () => {
   progress.style.width = `${scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0}%`;
 }, { passive: true });
 document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelector('.back-top').addEventListener('click', event => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
